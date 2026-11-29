@@ -29,7 +29,7 @@ export const DASHBOARD_NAVIGATION: Record<UserRole, DashboardNavItem[]> = {
             label: "My Menu",
             href: "/dashboard/vendor/menu",
             icon: Pizza,
-            enabled: false,
+            enabled: true,
         },
         {
             label: "Add Menu Item",

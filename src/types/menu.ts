@@ -7,14 +7,9 @@ export const MENU_CATEGORIES = [
   "Beverages & Desserts",
 ] as const;
 
-export type MenuCategory =
-  (typeof MENU_CATEGORIES)[number];
+export type MenuCategory = (typeof MENU_CATEGORIES)[number];
 
-export type MenuStatus =
-  | "pending"
-  | "approved"
-  | "rejected"
-  | "inactive";
+export type MenuStatus = "pending" | "approved" | "rejected" | "inactive";
 
 export interface MenuItem {
   _id: string;
@@ -39,8 +34,7 @@ export interface CreateMenuItemInput {
   images: string[];
 }
 
-export type UpdateMenuItemInput =
-  Partial<CreateMenuItemInput>;
+export type UpdateMenuItemInput = Partial<CreateMenuItemInput>;
 
 export interface MenuItemResponse {
   success: boolean;
@@ -65,4 +59,14 @@ export interface MenuFormValues {
     description: string;
     price: string;
     location: string;
+}
+
+export type MenuStatusFilter = MenuStatus | "all";
+
+export interface MenuStatistics {
+    total: number;
+    approved: number;
+    pending: number;
+    rejected: number;
+    inactive: number;
 }
