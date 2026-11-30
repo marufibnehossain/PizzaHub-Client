@@ -7,7 +7,7 @@ import { Button } from "../ui/button";
 import { MAX_MENU_IMAGES } from "../../constants/image";
 import { uploadImage } from "../../lib/upload-image";
 import { validateImage } from "../../lib/validate-image";
-import Image from "next/image";
+import MenuItemThumbnail from "./MenuItemThumbnail";
 
 interface ImageUploaderProps {
     images: string[];
@@ -179,12 +179,10 @@ export default function ImageUploader({ images, onChange, onUploadingChange, dis
                             key={`${image}-${index}`}
                             className="flex items-center gap-3 rounded-xl border bg-card p-3"
                         >
-                            <Image
+                            <MenuItemThumbnail
                                 src={image}
                                 alt={`Product image ${index + 1}`}
-                                width={80}
-                                height={80}
-                                className="size-20 shrink-0 rounded-lg object-cover"
+                                className="size-20"
                             />
 
                             <div className="min-w-0 flex-1">
@@ -195,7 +193,7 @@ export default function ImageUploader({ images, onChange, onUploadingChange, dis
                                 <div className="mt-1 flex items-center gap-1.5 text-xs text-success">
                                     <CheckCircle2 className="size-3.5 shrink-0" />
 
-                                    Upload successful
+                                    Image added
                                 </div>
 
                                 {index === 0 && (

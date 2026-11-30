@@ -1,14 +1,19 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../../ui/table";
 import MenuStatusBadge from "../../shared/MenuStatusBadge";
 import MenuItemThumbnail from "../../shared/MenuItemThumbnail";
-import type { MenuItem } from "../../../types/menu";
+import type { MenuItem, MenuManagementAction } from "../../../types/menu";
 import { formatPrice, formatDate } from "../../../lib/format";
+import MenuItemActions from "./MenuItemActions";
 
 interface VendorMenuTableProps {
     menuItems: MenuItem[];
+    onAction: (
+        item: MenuItem,
+        action: MenuManagementAction
+    ) => void;
 }
 
-export default function VendorMenuTable({ menuItems }: VendorMenuTableProps) {
+export default function VendorMenuTable({ menuItems, onAction }: VendorMenuTableProps) {
     return (
         <div className="hidden overflow-x-auto md:block">
             <Table>
@@ -19,6 +24,7 @@ export default function VendorMenuTable({ menuItems }: VendorMenuTableProps) {
                         <TableHead>Location</TableHead>
                         <TableHead>Status</TableHead>
                         <TableHead className="pr-5">Created</TableHead>
+                        <TableHead className="pr-5 text-right">Actions</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -51,6 +57,9 @@ export default function VendorMenuTable({ menuItems }: VendorMenuTableProps) {
                             </TableCell>
                             <TableCell className="pr-5 text-sm text-muted-foreground">
                                 {formatDate(item.createdAt)}
+                            </TableCell>
+                            <TableCell className="pr-5 text-right">
+                                <MenuItemActions item={item} onAction={onAction} />
                             </TableCell>
                         </TableRow>
                     ))}

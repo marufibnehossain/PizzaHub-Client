@@ -70,3 +70,13 @@ export interface MenuStatistics {
     rejected: number;
     inactive: number;
 }
+
+export type MenuAvailabilityAction =
+    "deactivate" | "resubmit";
+
+export type MenuManagementAction =
+    MenuAvailabilityAction | "delete";
+
+export interface MenuAvailabilityInput {
+    action: MenuAvailabilityAction;
+}

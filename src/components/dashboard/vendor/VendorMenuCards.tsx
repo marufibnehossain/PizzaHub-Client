@@ -1,14 +1,19 @@
 import { MapPin, CalendarDays } from "lucide-react";
 import MenuStatusBadge from "../../shared/MenuStatusBadge";
 import MenuItemThumbnail from "../../shared/MenuItemThumbnail";
-import type { MenuItem } from "../../../types/menu";
+import type { MenuItem, MenuManagementAction } from "../../../types/menu";
 import { formatPrice, formatDate } from "../../../lib/format";
+import MenuItemActions from "./MenuItemActions";
 
 interface VendorMenuCardsProps {
     menuItems: MenuItem[];
+    onAction: (
+        item: MenuItem,
+        action: MenuManagementAction
+    ) => void;
 }
 
-export default function VendorMenuCards({ menuItems }: VendorMenuCardsProps) {
+export default function VendorMenuCards({ menuItems, onAction }: VendorMenuCardsProps) {
     return (
         <div className="space-y-3 p-4 md:hidden">
             {menuItems.map((item) => (
@@ -20,9 +25,10 @@ export default function VendorMenuCards({ menuItems }: VendorMenuCardsProps) {
                             className="size-24"
                         />
                         <div className="min-w-0 flex-1">
-                            <MenuStatusBadge
-                                status={item.status}
-                            />
+                            <div className="flex items-center justify-between gap-2">
+                                <MenuStatusBadge status={item.status} />
+                                <MenuItemActions item={item} onAction={onAction} />
+                            </div>
                             <h3 className="mt-2 wrap-break-word font-heading text-lg font-semibold">{item.itemName}</h3>
                             <p className="mt-1 text-xs text-muted-foreground">{item.category}</p>
                             <p className="mt-2 font-heading text-lg font-semibold">{formatPrice(item.price)}</p>

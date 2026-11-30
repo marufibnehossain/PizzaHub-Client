@@ -12,10 +12,12 @@ import VendorSubscriptionCard from "./VendorSubscriptionCard";
 import MenuStatisticsCards from "./MenuStatisticsCards";
 import VendorMenuTable from "./VendorMenuTable";
 import VendorMenuCards from "./VendorMenuCards";
-import { getMyMenuItems } from "../../../lib/api/menu";
+import { getMyMenuItems, deleteMenuItem, changeMenuAvailability } from "../../../lib/api/menu";
 import { getVendorSubscription } from "../../../lib/api/subscription";
-import type { MenuItem, MenuStatusFilter } from "../../../types/menu";
+import type { MenuItem, MenuStatusFilter, MenuManagementAction } from "../../../types/menu";
 import type { SubscriptionInfo } from "../../../types/subscription";
+import { toast } from "sonner";
+import MenuActionDialog from "./MenuActionDialog";
 
 export default function VendorMenuList() {
     const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
@@ -25,6 +27,9 @@ export default function VendorMenuList() {
     const [search, setSearch] = useState<string>("");
     const [statusFilter, setStatusFilter] = useState<MenuStatusFilter>("all");
     const [refreshCount, setRefreshCount] = useState<number>(0);
+    const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
+    const [selectedAction, setSelectedAction] = useState<MenuManagementAction | null>(null);
+    const [isProcessing, setIsProcessing] = useState<boolean>(false);
 
     useEffect(() => {
         let ignore = false;
@@ -77,6 +82,64 @@ export default function VendorMenuList() {
         setRefreshCount((previousCount) => previousCount + 1);
     };
 
+    const handleAction = (item: MenuItem, action: MenuManagementAction): void => {
+        if (isProcessing) {
+            return;
+        }
+
+        setSelectedItem(item);
+        setSelectedAction(action);
+    };
+    
+    const closeActionDialog = (): void => {
+        setSelectedItem(null);
+        setSelectedAction(null);
+    };
+    
+    const handleConfirmAction = async (): Promise<void> => {
+        if (!selectedItem || !selectedAction || isProcessing) {
+            return;
+        }
+
+        setIsProcessing(true);
+
+        try {
+            if (selectedAction === "delete") {
+                const message = await deleteMenuItem(
+                    selectedItem._id
+                );
+
+                toast.success(message);
+
+            } else {
+                await changeMenuAvailability(
+                    selectedItem._id,
+                    selectedAction
+                );
+
+                toast.success(
+                    selectedAction === "deactivate"
+                        ? "Menu item deactivated successfully."
+                        : "Menu item submitted for approval."
+                );
+            }
+
+            closeActionDialog();
+
+            handleRefresh();
+
+        } catch (error: unknown) {
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : "Unable to complete the requested action."
+            );
+
+        } finally {
+            setIsProcessing(false);
+        }
+    };
+
     const handleSearchChange = (
         event: ChangeEvent<HTMLInputElement>
     ): void => {
@@ -97,14 +160,9 @@ export default function VendorMenuList() {
     const searchTerm = search.trim().toLowerCase();
 
     const filteredItems = menuItems.filter((item) => {
-        const matchesSearch =
-            item.itemName.toLowerCase().includes(searchTerm) ||
-            item.category.toLowerCase().includes(searchTerm) ||
-            item.location.toLowerCase().includes(searchTerm);
+        const matchesSearch = item.itemName.toLowerCase().includes(searchTerm) || item.category.toLowerCase().includes(searchTerm) || item.location.toLowerCase().includes(searchTerm);
 
-        const matchesStatus =
-            statusFilter === "all" ||
-            item.status === statusFilter;
+        const matchesStatus = statusFilter === "all" || item.status === statusFilter;
 
         return matchesSearch && matchesStatus;
     });
@@ -315,9 +373,11 @@ export default function VendorMenuList() {
                     <>
                         <VendorMenuTable
                             menuItems={filteredItems}
+                            onAction={handleAction}
                         />
                         <VendorMenuCards
                             menuItems={filteredItems}
+                            onAction={handleAction}
                         />
                     </>
                 )}
@@ -342,6 +402,13 @@ export default function VendorMenuList() {
                     )}
                 </div>
             </section>
+            <MenuActionDialog
+                item={selectedItem}
+                action={selectedAction}
+                isProcessing={isProcessing}
+                onClose={closeActionDialog}
+                onConfirm={handleConfirmAction}
+            />
         </div>
     );
 }
