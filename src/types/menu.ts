@@ -1,3 +1,5 @@
+import type { UserRole } from "./auth";
+
 export const MENU_CATEGORIES = [
   "Classic Pizzas",
   "Vegetarian Pizzas",
@@ -63,6 +65,8 @@ export interface MenuFormValues {
 
 export type MenuStatusFilter = MenuStatus | "all";
 
+export type MenuCategoryFilter = MenuCategory | "all";
+
 export interface MenuStatistics {
     total: number;
     approved: number;
@@ -71,12 +75,42 @@ export interface MenuStatistics {
     inactive: number;
 }
 
-export type MenuAvailabilityAction =
-    "deactivate" | "resubmit";
+export type MenuAvailabilityAction = "deactivate" | "resubmit";
 
-export type MenuManagementAction =
-    MenuAvailabilityAction | "delete";
+export type MenuManagementAction = MenuAvailabilityAction | "delete";
 
 export interface MenuAvailabilityInput {
     action: MenuAvailabilityAction;
+}
+
+export type MenuReviewAction = "approve" | "reject";
+
+export interface MenuVendorInfo {
+    id: string;
+    name: string;
+    email: string;
+    businessName: string | null;
+    role: UserRole;
+    isBlocked: boolean;
+}
+
+export interface AdminMenuItem extends MenuItem {
+    vendor: MenuVendorInfo | null;
+}
+
+export interface AdminMenuItemsResponse {
+    success: boolean;
+    message: string;
+    data: AdminMenuItem[];
+}
+
+export interface AdminMenuItemResponse {
+    success: boolean;
+    message: string;
+    data?: AdminMenuItem;
+}
+
+export interface MenuReviewInput {
+    action: MenuReviewAction;
+    expectedUpdatedAt: string;
 }

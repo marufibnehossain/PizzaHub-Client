@@ -9,7 +9,7 @@ import { Input } from "../../ui/input";
 import { Skeleton } from "../../ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../ui/select";
 import VendorSubscriptionCard from "./VendorSubscriptionCard";
-import MenuStatisticsCards from "./MenuStatisticsCards";
+import MenuStatisticsCards from "../../shared/MenuStatisticsCards";
 import VendorMenuTable from "./VendorMenuTable";
 import VendorMenuCards from "./VendorMenuCards";
 import { getMyMenuItems, deleteMenuItem, changeMenuAvailability } from "../../../lib/api/menu";

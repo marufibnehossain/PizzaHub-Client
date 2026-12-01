@@ -1,5 +1,5 @@
 import { Pizza, CheckCircle2, Clock3, CircleX, EyeOff } from "lucide-react";
-import type { MenuItem, MenuStatistics } from "../../../types/menu";
+import type { MenuItem, MenuStatistics } from "../../types/menu";
 
 interface MenuStatisticsCardsProps {
     menuItems: MenuItem[];

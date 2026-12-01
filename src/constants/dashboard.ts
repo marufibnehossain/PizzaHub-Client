@@ -68,7 +68,7 @@ export const DASHBOARD_NAVIGATION: Record<UserRole, DashboardNavItem[]> = {
             label: "Manage Menu",
             href: "/dashboard/admin/menu",
             icon: ClipboardCheck,
-            enabled: false,
+            enabled: true,
         },
         {
             label: "Transactions",
