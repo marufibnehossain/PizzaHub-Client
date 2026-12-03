@@ -8,26 +8,13 @@ import type { CreateMenuItemInput, MenuItemResponse, MenuItemsResponse, UpdateMe
 import { useState } from "react";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
-import {
-    getAdminMenuItems,
-    getAdminMenuItem,
-    reviewMenuItem,
-} from "../../lib/api/admin";
 
-import type {
-    AdminMenuItem,
-    MenuReviewAction,
-} from "../../types/menu";
 
 
 export default function TestAuthPage() {
   const {data: session, isPending, error} = authClient.useSession();
   const [menuItemId, setMenuItemId] = useState<string>("");
-  const [reviewItem, setReviewItem] =
-    useState<AdminMenuItem | null>(null);
 
-const [isTestingReview, setIsTestingReview] =
-    useState<boolean>(false);
 
   if (isPending) {
     return <div>Loading session...</div>;
@@ -251,114 +238,6 @@ const testDeleteMenuItem = async (): Promise<void> => {
     }
 };
 
-const testGetAdminMenuItems =
-    async (): Promise<void> => {
-        try {
-            const items = await getAdminMenuItems();
-
-            console.log("All admin menu items:", items);
-
-            console.table(
-                items.map((item) => ({
-                    id: item._id,
-                    itemName: item.itemName,
-                    vendorName:
-                        item.vendor?.name ||
-                        "Vendor unavailable",
-                    businessName:
-                        item.vendor?.businessName ||
-                        "Not provided",
-                    price: item.price,
-                    status: item.status,
-                }))
-            );
-
-        } catch (error: unknown) {
-            console.error(
-                error instanceof Error
-                    ? error.message
-                    : "Admin menu retrieval failed."
-            );
-        }
-    };
-
-    const testGetAdminMenuItem =
-    async (): Promise<void> => {
-        const id = menuItemId.trim();
-
-        setReviewItem(null);
-
-        if (!id) {
-            console.error("Please provide a menu item ID.");
-            return;
-        }
-
-        try {
-            const item = await getAdminMenuItem(id);
-
-            setReviewItem(item);
-
-            console.log("Product for review:", item);
-            console.log("Review timestamp:", item.updatedAt);
-
-        } catch (error: unknown) {
-            console.error(
-                error instanceof Error
-                    ? error.message
-                    : "Failed to retrieve product."
-            );
-        }
-    };
-
-    const testReviewMenuItem = async (
-    action: MenuReviewAction
-): Promise<void> => {
-    if (
-        !reviewItem ||
-        isTestingReview ||
-        reviewItem._id !== menuItemId.trim()
-    ) {
-        console.error(
-            "Retrieve the menu item before reviewing it."
-        );
-        return;
-    }
-
-    setIsTestingReview(true);
-
-    try {
-        const updatedItem = await reviewMenuItem(
-            reviewItem._id,
-            {
-                action,
-                expectedUpdatedAt:
-                    reviewItem.updatedAt,
-            }
-        );
-
-        setReviewItem(updatedItem);
-
-        console.log(
-            "Review completed successfully:",
-            updatedItem
-        );
-
-        console.log(
-            "New product status:",
-            updatedItem.status
-        );
-
-    } catch (error: unknown) {
-        console.error(
-            error instanceof Error
-                ? error.message
-                : "Menu item review failed."
-        );
-
-    } finally {
-        setIsTestingReview(false);
-    }
-};
 
   return (
     <div>
@@ -442,105 +321,6 @@ const testGetAdminMenuItems =
             Test Delete Menu Item
         </Button>
     </div>
-    <section className="space-y-4 rounded-2xl border bg-card p-5">
-
-    <div>
-        <h2 className="font-heading text-xl font-semibold">
-            Admin Menu API Tests
-        </h2>
-
-        <p className="mt-1 text-sm text-muted-foreground">
-            Test product retrieval, approval and rejection.
-            Use the existing menu item ID input above.
-        </p>
-    </div>
-
-    <div className="flex flex-wrap gap-2">
-
-        <Button
-            type="button"
-            variant="outline"
-            onClick={testGetAdminMenuItems}
-        >
-            Get All Menu Items
-        </Button>
-
-        <Button
-            type="button"
-            variant="outline"
-            onClick={testGetAdminMenuItem}
-            disabled={
-                !menuItemId.trim() ||
-                isTestingReview
-            }
-        >
-            Get Menu Item Details
-        </Button>
-
-    </div>
-
-    {reviewItem && (
-        <div className="space-y-2 rounded-xl border bg-muted p-4 text-sm">
-
-            <p className="font-semibold">
-                {reviewItem.itemName}
-            </p>
-
-            <p className="text-muted-foreground">
-                Vendor:{" "}
-                {reviewItem.vendor?.name ||
-                    "Vendor unavailable"}
-            </p>
-
-            <p className="capitalize">
-                Status: {reviewItem.status}
-            </p>
-
-            <p className="break-all text-muted-foreground">
-                Updated: {reviewItem.updatedAt}
-            </p>
-
-        </div>
-    )}
-
-    <div className="flex flex-wrap gap-2">
-
-        <Button
-            type="button"
-            onClick={() =>
-                testReviewMenuItem("approve")
-            }
-            disabled={
-                !reviewItem ||
-                reviewItem._id !== menuItemId.trim() ||
-                isTestingReview
-            }
-        >
-            {isTestingReview
-                ? "Processing..."
-                : "Approve Menu Item"}
-        </Button>
-
-        <Button
-            type="button"
-            variant="destructive"
-            onClick={() =>
-                testReviewMenuItem("reject")
-            }
-            disabled={
-                !reviewItem ||
-                reviewItem._id !== menuItemId.trim() ||
-                isTestingReview
-            }
-        >
-            {isTestingReview
-                ? "Processing..."
-                : "Reject Menu Item"}
-        </Button>
-
-    </div>
-
-</section>
 </div>
     </div>
   );

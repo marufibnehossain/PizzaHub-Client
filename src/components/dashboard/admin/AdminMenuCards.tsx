@@ -4,6 +4,7 @@ import MenuStatusBadge from "../../shared/MenuStatusBadge";
 import AdminVendorInfo from "./AdminVendorInfo";
 import { formatPrice, formatDate } from "../../../lib/format";
 import type { AdminMenuItem } from "../../../types/menu";
+import AdminMenuItemLink from "./AdminMenuItemLink";
 
 interface AdminMenuCardsProps {
     menuItems: AdminMenuItem[];
@@ -87,6 +88,9 @@ export default function AdminMenuCards({ menuItems }: AdminMenuCardsProps) {
 
                         </div>
 
+                    </div>
+                    <div className="mt-4 flex justify-end border-t pt-3">
+                        <AdminMenuItemLink item={item} />
                     </div>
 
                 </article>

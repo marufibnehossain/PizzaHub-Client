@@ -11,6 +11,7 @@ import MenuItemThumbnail from "../../shared/MenuItemThumbnail";
 import MenuStatusBadge from "../../shared/MenuStatusBadge";
 
 import AdminVendorInfo from "./AdminVendorInfo";
+import AdminMenuItemLink from "./AdminMenuItemLink";
 
 import {
     formatPrice,
@@ -59,6 +60,9 @@ export default function AdminMenuTable({ menuItems }: AdminMenuTableProps) {
                             Submitted
                         </TableHead>
 
+                        <TableHead className="pr-5 text-right">
+                            Actions
+                        </TableHead>
                     </TableRow>
 
                 </TableHeader>
@@ -133,6 +137,9 @@ export default function AdminMenuTable({ menuItems }: AdminMenuTableProps) {
                                 {formatDate(item.createdAt)}
                             </TableCell>
 
+                            <TableCell className="pr-5 text-right">
+                                <AdminMenuItemLink item={item} />
+                            </TableCell>
                         </TableRow>
                     ))}
 

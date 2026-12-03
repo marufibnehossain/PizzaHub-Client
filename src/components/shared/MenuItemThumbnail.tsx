@@ -8,9 +8,10 @@ interface MenuItemThumbnailProps {
     src?: string;
     alt: string;
     className?: string;
+    sizes?: string;
 }
 
-export default function MenuItemThumbnail({ src, alt, className = "" }: MenuItemThumbnailProps) {
+export default function MenuItemThumbnail({ src, alt, className = "", sizes = "(max-width: 767px) 96px, 64px" }: MenuItemThumbnailProps) {
     const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
     const isSupportedImage = (imageUrl?: string): boolean => {
@@ -35,7 +36,7 @@ export default function MenuItemThumbnail({ src, alt, className = "" }: MenuItem
                     src={src}
                     alt={alt}
                     fill
-                    sizes="(max-width: 767px) 96px, 64px"
+                    sizes={sizes}
                     className="object-cover"
                     onError={() => setFailedUrl(src)}
                 />
