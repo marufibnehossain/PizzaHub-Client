@@ -1,4 +1,5 @@
 import type { UserRole } from "./auth";
+import type { SubscriptionPlan } from "./subscription";
 
 export const MENU_CATEGORIES = [
   "Classic Pizzas",
@@ -113,4 +114,44 @@ export interface AdminMenuItemResponse {
 export interface MenuReviewInput {
     action: MenuReviewAction;
     expectedUpdatedAt: string;
+}
+
+export type PublicMenuSort = "newest" | "price-asc" | "price-desc";
+
+export interface PublicMenuFilters {
+    search: string;
+    category: MenuCategoryFilter;
+    location: string;
+    sort: PublicMenuSort;
+}
+
+export interface PublicVendorInfo {
+    id: string;
+    displayName: string;
+    subscriptionPlan: SubscriptionPlan;
+}
+
+export interface PublicMenuItem {
+    _id: string;
+    vendorId: string;
+    itemName: string;
+    category: MenuCategory;
+    description: string;
+    price: number;
+    location: string;
+    images: string[];
+    createdAt: string;
+    vendor: PublicVendorInfo;
+}
+
+export interface PublicMenuItemsResponse {
+    success: boolean;
+    message: string;
+    data: PublicMenuItem[];
+}
+
+export interface PublicMenuItemResponse {
+    success: boolean;
+    message: string;
+    data?: PublicMenuItem;
 }
