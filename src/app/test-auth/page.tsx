@@ -9,6 +9,12 @@ import { useState } from "react";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
 
+import { createOrder } from "../../lib/api/order";
+
+import type {
+    CreateOrderInput,
+} from "../../types/order";
+
 
 
 export default function TestAuthPage() {
@@ -238,6 +244,32 @@ const testDeleteMenuItem = async (): Promise<void> => {
     }
 };
 
+const testCreateOrder = async (): Promise<void> => {
+    try {
+        const order: CreateOrderInput = {
+            menuItemId: menuItemId.trim(),
+            deliveryDate: "2026-12-10",
+            deliveryAddress: "Agrabad, Chattogram",
+            message: "Please make it less spicy.",
+        };
+
+        const createdOrder =
+            await createOrder(order);
+
+        console.log(
+            "Order created successfully:",
+            createdOrder
+        );
+
+    } catch (error: unknown) {
+        console.error(
+            "Order creation failed:",
+            error instanceof Error
+                ? error.message
+                : error
+        );
+    }
+};
 
   return (
     <div>
@@ -322,6 +354,14 @@ const testDeleteMenuItem = async (): Promise<void> => {
         </Button>
     </div>
 </div>
+
+<button
+    type="button"
+    onClick={testCreateOrder}
+    className="rounded-lg bg-primary px-4 py-2 text-primary-foreground"
+>
+    Test Create Order
+</button>
     </div>
   );
   
