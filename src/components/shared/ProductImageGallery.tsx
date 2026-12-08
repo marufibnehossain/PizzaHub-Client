@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import MenuItemThumbnail from "../../shared/MenuItemThumbnail";
+import MenuItemThumbnail from "./MenuItemThumbnail";
 
-interface AdminProductGalleryProps {
+interface ProductImageGalleryProps {
     images: string[];
     itemName: string;
+    showReviewNotice?: boolean;
 }
 
-export default function AdminProductGallery({ images, itemName }: AdminProductGalleryProps) {
+export default function ProductImageGallery({ images, itemName, showReviewNotice = false }: ProductImageGalleryProps) {
     const [selectedIndex, setSelectedIndex] = useState<number>(0);
-
     const selectedImage = images[selectedIndex] || images[0];
 
     return (
@@ -29,20 +29,17 @@ export default function AdminProductGallery({ images, itemName }: AdminProductGa
                 src={selectedImage}
                 alt={`${itemName} - selected product image`}
                 className="aspect-[4/3] w-full"
-                sizes="(max-width: 1279px) 100vw, 55vw"
+                sizes="(max-width: 1023px) 100vw, 50vw"
             />
 
             {images.length > 1 && (
                 <div className="flex flex-wrap gap-3">
-
                     {images.map((image, index) => (
                         <button
                             key={index}
                             type="button"
                             aria-label={`View product image ${index + 1}`}
-                            aria-pressed={
-                                selectedIndex === index
-                            }
+                            aria-pressed={selectedIndex === index}
                             onClick={() =>
                                 setSelectedIndex(index)
                             }
@@ -60,14 +57,15 @@ export default function AdminProductGallery({ images, itemName }: AdminProductGa
                             />
                         </button>
                     ))}
-
                 </div>
             )}
 
-            <p className="text-xs leading-relaxed text-muted-foreground">
-                Inspect all submitted images before
-                approving the menu item.
-            </p>
+            {showReviewNotice && (
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                    Inspect all submitted images before
+                    approving the menu item.
+                </p>
+            )}
 
         </section>
     );

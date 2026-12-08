@@ -15,17 +15,12 @@ import { toast } from "sonner";
 
 import { Button } from "../../ui/button";
 
-import AdminProductGallery from "./AdminProductGallery";
+import ProductImageGallery from "../../shared/ProductImageGallery";
 import AdminProductDetails from "./AdminProductDetails";
 import AdminVendorInfo from "./AdminVendorInfo";
 import AdminReviewDialog from "./AdminReviewDialog";
-
 import { reviewMenuItem } from "../../../lib/api/admin";
-
-import type {
-    AdminMenuItem,
-    MenuReviewAction,
-} from "../../../types/menu";
+import type { AdminMenuItem, MenuReviewAction } from "../../../types/menu";
 
 interface AdminMenuReviewProps {
     initialItem: AdminMenuItem;
@@ -38,22 +33,9 @@ export default function AdminMenuReview({ initialItem, onRefresh }: AdminMenuRev
     const [isProcessing, setIsProcessing] = useState<boolean>(false);
     const [reviewError, setReviewError] = useState<string>("");
     const isPending = item.status === "pending";
-
-    const isVendorEligible =
-        item.vendor !== null &&
-        item.vendor.role === "vendor" &&
-        !item.vendor.isBlocked;
-
-    const canApprove =
-        isPending &&
-        isVendorEligible &&
-        !isProcessing &&
-        !reviewError;
-
-    const canReject =
-        isPending &&
-        !isProcessing &&
-        !reviewError;
+    const isVendorEligible = item.vendor !== null && item.vendor.role === "vendor" && !item.vendor.isBlocked;
+    const canApprove = isPending && isVendorEligible && !isProcessing && !reviewError;
+    const canReject = isPending && !isProcessing && !reviewError;
 
     const handleSelectAction = (action: MenuReviewAction): void => {
         if (
@@ -207,10 +189,11 @@ export default function AdminMenuReview({ initialItem, onRefresh }: AdminMenuRev
 
             <div className="grid min-w-0 items-start gap-6 xl:grid-cols-5">
                 <div className="min-w-0 space-y-6 xl:col-span-3">
-                    <AdminProductGallery
+                    <ProductImageGallery
                         key={item.updatedAt}
                         images={item.images}
                         itemName={item.itemName}
+                        showReviewNotice
                     />
 
                     <AdminProductDetails
