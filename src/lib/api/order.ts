@@ -1,5 +1,5 @@
 import { authClient } from "../auth-client";
-import type { CreateOrderInput, Order, OrderResponse } from "../../types/order";
+import type { CreateOrderInput, Order, OrderResponse, OrdersResponse } from "../../types/order";
 
 export const createOrder = async (order: CreateOrderInput): Promise<Order> => {
     const { data, error } = await authClient.token();
@@ -23,6 +23,30 @@ export const createOrder = async (order: CreateOrderInput): Promise<Order> => {
 
     if (!response.ok || !result.success || !result.data) {
         throw new Error(result.message || "Failed to place order.");
+    }
+
+    return result.data;
+};
+
+export const getMyOrders = async (): Promise<Order[]> => {
+    const { data, error } = await authClient.token();
+
+    if (error || !data?.token) {
+        throw new Error("Please sign in to view your orders.");
+    }
+
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/orders/my-orders`, {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${data.token}`,
+        },
+        cache: "no-store",
+    });
+
+    const result: OrdersResponse = await response.json();
+
+    if (!response.ok || !result.success || !Array.isArray(result.data)) {
+        throw new Error(result.message || "Failed to retrieve your orders.");
     }
 
     return result.data;

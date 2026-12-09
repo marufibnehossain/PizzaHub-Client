@@ -39,10 +39,39 @@ export interface CreateOrderInput {
     deliveryDate: string;
     deliveryAddress: string;
     message: string;
+    expectedPrice: number;
 }
 
 export interface OrderResponse {
     success: boolean;
     message: string;
     data?: Order;
+}
+
+export interface OrderFormValues {
+    deliveryDate: string;
+    deliveryAddress: string;
+    message: string;
+}
+
+export interface OrderFormCustomer {
+    id: string;
+    name: string;
+    email: string;
+}
+
+export interface OrdersResponse {
+    success: boolean;
+    message: string;
+    data: Order[];
+}
+
+export type OrderStatusFilter = OrderStatus | "all";
+
+export interface OrderStatistics {
+    total: number;
+    pending: number;
+    accepted: number;
+    rejected: number;
+    cancelled: number;
 }

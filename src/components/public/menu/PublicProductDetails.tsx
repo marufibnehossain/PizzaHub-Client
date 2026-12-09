@@ -1,11 +1,5 @@
-import {
-    MapPin,
-    Store,
-    ShoppingBag,
-    CheckCircle2,
-} from "lucide-react";
-
-import { Button } from "../../ui/button";
+import { MapPin, Store, CheckCircle2 } from "lucide-react";
+import OrderNowButton from "../order/OrderNowButton";
 import PremiumBadge from "../../shared/PremiumBadge";
 import { formatPrice } from "../../../lib/format";
 import type { PublicMenuItem } from "../../../types/menu";
@@ -84,21 +78,7 @@ export default function PublicProductDetails({ item }: PublicProductDetailsProps
                 </div>
             </div>
 
-            <div className="space-y-3">
-                <Button
-                    type="button"
-                    disabled
-                    className="h-12 w-full rounded-full text-base font-semibold"
-                >
-                    <ShoppingBag className="size-5" />
-                    Order now
-                </Button>
-
-                <p className="text-center text-xs text-muted-foreground">
-                    Online ordering will be available
-                    when the ordering system is ready.
-                </p>
-            </div>
+            <OrderNowButton item={item} />
         </section>
     );
 }
