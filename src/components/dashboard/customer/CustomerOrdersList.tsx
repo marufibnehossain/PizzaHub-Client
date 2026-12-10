@@ -6,7 +6,7 @@ import { AlertCircle, ShoppingBag, SearchX, RefreshCw, ArrowUpRight } from "luci
 import { Button } from "../../ui/button";
 import { Skeleton } from "../../ui/skeleton";
 import OrderStatisticsCards from "../../shared/OrderStatisticsCards";
-import CustomerOrderFilters from "./CustomerOrderFilters";
+import OrderFilters from "../../shared/OrderFilters";
 import CustomerOrdersTable from "./CustomerOrdersTable";
 import CustomerOrderCards from "./CustomerOrderCards";
 import { getMyOrders, cancelOrder } from "../../../lib/api/order";
@@ -161,7 +161,7 @@ export default function CustomerOrdersList() {
         <div className="space-y-6">
             <OrderStatisticsCards orders={orders} />
 
-            <CustomerOrderFilters search={search} status={status} onSearchChange={setSearch} onStatusChange={setStatus} onClear={handleClearFilters} />
+            <OrderFilters search={search} status={status} searchPlaceholder="Search product, vendor or order ID..." onSearchChange={setSearch} onStatusChange={setStatus} onClear={handleClearFilters} />
 
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <p aria-live="polite" className="text-sm text-muted-foreground">Showing {filteredOrders.length} of {orders.length} orders</p>

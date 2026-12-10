@@ -82,3 +82,14 @@ export interface OrderTimelineStep {
     date?: string;
     state: "completed" | "current" | "upcoming";
 }
+
+export type OrderReviewAction = "accept" | "reject";
+
+export interface OrderReviewInput {
+    action: OrderReviewAction;
+}
+
+export interface SelectedOrderReview {
+    order: Order;
+    action: OrderReviewAction;
+}

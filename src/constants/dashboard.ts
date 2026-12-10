@@ -41,7 +41,7 @@ export const DASHBOARD_NAVIGATION: Record<UserRole, DashboardNavItem[]> = {
             label: "Manage Orders",
             href: "/dashboard/vendor/orders",
             icon: ShoppingBag,
-            enabled: false,
+            enabled: true,
         },
         {
             label: "Subscription",
