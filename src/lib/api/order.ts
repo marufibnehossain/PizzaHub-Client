@@ -51,3 +51,26 @@ export const getMyOrders = async (): Promise<Order[]> => {
 
     return result.data;
 };
+
+export const cancelOrder = async (id: string): Promise<Order> => {
+    const { data, error } = await authClient.token();
+
+    if (error || !data?.token) {
+        throw new Error("Please sign in to cancel your order.");
+    }
+
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/orders/${encodeURIComponent(id)}/cancel`, {
+        method: "PATCH",
+        headers: {
+            Authorization: `Bearer ${data.token}`,
+        },
+    });
+
+    const result: OrderResponse = await response.json();
+
+    if (!response.ok || !result.success || !result.data) {
+        throw new Error(result.message || "Failed to cancel the order.");
+    }
+
+    return result.data;
+};

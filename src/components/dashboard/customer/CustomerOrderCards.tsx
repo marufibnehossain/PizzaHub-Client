@@ -1,15 +1,18 @@
-import { CalendarDays, Clock } from "lucide-react";
+import { CalendarDays, Clock, Ban } from "lucide-react";
 import MenuItemThumbnail from "../../shared/MenuItemThumbnail";
 import OrderStatusBadge from "../../shared/OrderStatusBadge";
 import OrderDetailsDialog from "../../shared/OrderDetailsDialog";
 import { formatPrice, formatDate, formatDeliveryDate } from "../../../lib/format";
 import type { Order } from "../../../types/order";
+import { Button } from "../../ui/button";
 
 interface CustomerOrderCardsProps {
     orders: Order[];
+    onCancel: (order: Order) => void;
+    actionsDisabled: boolean;
 }
 
-export default function CustomerOrderCards({ orders }: CustomerOrderCardsProps) {
+export default function CustomerOrderCards({ orders, onCancel, actionsDisabled }: CustomerOrderCardsProps) {
     return (
         <div className="grid gap-4 sm:grid-cols-2 lg:hidden">
             {orders.map((order) => (
@@ -42,8 +45,14 @@ export default function CustomerOrderCards({ orders }: CustomerOrderCardsProps) 
                             </div>
                         </div>
                     </div>
-                    <div className="mt-auto flex justify-end border-t pt-3">
+                    <div className="mt-auto flex flex-wrap justify-end gap-2 border-t pt-3">
                         <OrderDetailsDialog order={order} />
+                        {order.status === "pending" && (
+                            <Button type="button" variant="outline" size="sm" disabled={actionsDisabled} onClick={() => onCancel(order)} className="cursor-pointer rounded-full border-destructive/20 text-destructive hover:bg-destructive/10 hover:text-destructive">
+                                <Ban className="size-4" />
+                                Cancel
+                            </Button>
+                        )}
                     </div>
                 </article>
             ))}

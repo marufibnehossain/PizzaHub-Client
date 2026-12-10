@@ -7,6 +7,7 @@ import MenuItemThumbnail from "./MenuItemThumbnail";
 import OrderStatusBadge from "./OrderStatusBadge";
 import { formatPrice, formatDate, formatDeliveryDate } from "../../lib/format";
 import type { Order } from "../../types/order";
+import OrderStatusTimeline from "./OrderStatusTimeline";
 
 interface OrderDetailsDialogProps {
     order: Order;
@@ -32,6 +33,7 @@ export default function OrderDetailsDialog({ order }: OrderDetailsDialogProps) {
                         <h3 className="wrap-break-word font-heading text-lg font-semibold">{order.product.itemName}</h3>
                         <p className="font-heading text-xl font-semibold">{formatPrice(order.product.price)}</p>
                         <OrderStatusBadge status={order.status} />
+                        <OrderStatusTimeline order={order} />
                     </div>
                 </div>
 

@@ -4,12 +4,16 @@ import OrderStatusBadge from "../../shared/OrderStatusBadge";
 import OrderDetailsDialog from "../../shared/OrderDetailsDialog";
 import { formatPrice, formatDate, formatDeliveryDate } from "../../../lib/format";
 import type { Order } from "../../../types/order";
+import { Ban } from "lucide-react";
+import { Button } from "../../ui/button";
 
 interface CustomerOrdersTableProps {
     orders: Order[];
+    onCancel: (order: Order) => void;
+    actionsDisabled: boolean;
 }
 
-export default function CustomerOrdersTable({ orders }: CustomerOrdersTableProps) {
+export default function CustomerOrdersTable({ orders, onCancel, actionsDisabled }: CustomerOrdersTableProps) {
     return (
         <div className="hidden overflow-x-auto rounded-2xl border bg-card lg:block">
             <Table>
@@ -44,7 +48,15 @@ export default function CustomerOrdersTable({ orders }: CustomerOrdersTableProps
                             <TableCell className="text-sm">{formatDeliveryDate(order.deliveryDate)}</TableCell>
                             <TableCell><OrderStatusBadge status={order.status} /></TableCell>
                             <TableCell className="pr-4 text-right">
-                                <OrderDetailsDialog order={order} />
+                                <div className="flex items-center justify-end gap-2">
+                                    <OrderDetailsDialog order={order} />
+                                    {order.status === "pending" && (
+                                        <Button type="button" variant="outline" size="sm" disabled={actionsDisabled} onClick={() => onCancel(order)} className="cursor-pointer rounded-full border-destructive/20 text-destructive hover:bg-destructive/10 hover:text-destructive">
+                                            <Ban className="size-4" />
+                                            Cancel
+                                        </Button>
+                                    )}
+                                </div>
                             </TableCell>
                         </TableRow>
                     ))}

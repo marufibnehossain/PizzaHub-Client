@@ -75,3 +75,10 @@ export interface OrderStatistics {
     rejected: number;
     cancelled: number;
 }
+
+export interface OrderTimelineStep {
+    title: string;
+    description: string;
+    date?: string;
+    state: "completed" | "current" | "upcoming";
+}
