@@ -10,7 +10,7 @@ export default function VendorSubscriptionCard({ subscription }: VendorSubscript
 
     const limitReached = subscription.remainingSlots === 0;
 
-    const usagePercentage = subscription.maxItems ? Math.min(100, (subscription.usedSlots / subscription.maxItems) * 100) : 0;
+    const usagePercentage = subscription.maxItems && subscription.maxItems > 0 ? Math.min((subscription.usedSlots / subscription.maxItems) * 100, 100) : 0;
 
     return (
         <section className="rounded-2xl border bg-secondary p-5 md:p-6">

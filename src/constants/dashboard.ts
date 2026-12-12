@@ -47,7 +47,7 @@ export const DASHBOARD_NAVIGATION: Record<UserRole, DashboardNavItem[]> = {
             label: "Subscription",
             href: "/dashboard/vendor/subscription",
             icon: Crown,
-            enabled: false,
+            enabled: true,
         },
     ],
 

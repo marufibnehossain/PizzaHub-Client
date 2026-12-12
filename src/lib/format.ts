@@ -26,3 +26,10 @@ export const formatDeliveryDate = (date: string): string => {
         timeZone: "UTC",
     });
 };
+
+export const formatSubscriptionPrice = (priceCents: number, currency: string): string => {
+    return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: currency.toUpperCase(),
+    }).format(priceCents / 100);
+};
