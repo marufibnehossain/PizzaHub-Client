@@ -62,7 +62,7 @@ export const DASHBOARD_NAVIGATION: Record<UserRole, DashboardNavItem[]> = {
             label: "Manage Users",
             href: "/dashboard/admin/users",
             icon: Users,
-            enabled: false,
+            enabled: true,
         },
         {
             label: "Manage Menu",
