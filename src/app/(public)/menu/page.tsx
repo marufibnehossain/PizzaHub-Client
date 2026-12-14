@@ -2,13 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, House, Pizza } from "lucide-react";
 import PublicMenuBrowser from "../../../components/public/menu/PublicMenuBrowser";
+import { MENU_CATEGORIES } from "../../../types/menu";
 
 export const metadata: Metadata = {
     title: "Explore Menu | PizzaHub",
     description: "Discover delicious pizzas, sides and more from local vendors on PizzaHub.",
 };
 
-export default function PublicMenuPage() {
+interface MenuPageProps {
+    searchParams: Promise<{ category?: string | string[] }>;
+}
+
+export default async function MenuPage({ searchParams }: MenuPageProps) {
+    const params = await searchParams;
+    const initialCategory = MENU_CATEGORIES.find((category) => category === params.category);
+
     return (
         <div className="mx-auto max-w-7xl space-y-10 px-4 py-6 md:space-y-12 md:px-6 md:py-10 lg:px-8">
             <section className="relative isolate overflow-hidden rounded-3xl bg-secondary px-6 py-10 md:px-12 md:py-14">
@@ -56,7 +64,7 @@ export default function PublicMenuPage() {
                     </nav>
                 </div>
             </section>
-            <PublicMenuBrowser />
+            <PublicMenuBrowser key={initialCategory ?? "all"} initialCategory={initialCategory} />
         </div>
     );
 }

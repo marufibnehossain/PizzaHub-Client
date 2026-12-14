@@ -24,18 +24,25 @@ import {
 } from "../../../constants/public-menu";
 
 import type {
+    MenuCategory,
     PublicMenuFilters,
     PublicMenuItem,
 } from "../../../types/menu";
 
-export default function PublicMenuBrowser() {
+interface PublicMenuBrowserProps {
+    initialCategory?: MenuCategory;
+}
+
+export default function PublicMenuBrowser({ initialCategory }: PublicMenuBrowserProps) {
 
     const [filters, setFilters] = useState<PublicMenuFilters>({
         ...DEFAULT_PUBLIC_MENU_FILTERS,
+        category: initialCategory ?? "all",
     });
 
     const [appliedFilters, setAppliedFilters] = useState<PublicMenuFilters>({
         ...DEFAULT_PUBLIC_MENU_FILTERS,
+        category: initialCategory ?? "all",
     });
 
     const [menuItems, setMenuItems] = useState<PublicMenuItem[]>([]);

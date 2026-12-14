@@ -54,3 +54,12 @@ export const getPublicMenuItem = async (id: string): Promise<PublicMenuItem> => 
 
     return result.data;
 };
+
+export const getFeaturedMenuItems = async (): Promise<PublicMenuItem[]> => {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/menu-items/featured`, { cache: "no-store" });
+    const result: { success: boolean; message: string; data: PublicMenuItem[] } = await response.json();
+    if (!response.ok || !result.success || !Array.isArray(result.data)) {
+        throw new Error(result.message || "Failed to retrieve featured menu items.");
+    }
+    return result.data;
+};
