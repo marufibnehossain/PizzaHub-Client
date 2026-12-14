@@ -1,7 +1,7 @@
 import { validateImage } from "./validate-image";
 import type { ImageUploadResponse } from "../types/image";
 
-export const uploadImage = async (file: File): Promise<string> => {
+export const uploadImage = async (file: File, purpose: "menu" | "profile" = "menu"): Promise<string> => {
     const validationError = validateImage(file);
 
     if (validationError) {
@@ -12,13 +12,12 @@ export const uploadImage = async (file: File): Promise<string> => {
 
     formData.append("image", file);
 
-    const response = await fetch("/api/upload-image", {
+    const response = await fetch(`/api/upload-image?purpose=${purpose}`, {
         method: "POST",
         body: formData,
     });
 
-    const result: ImageUploadResponse =
-        await response.json();
+    const result: ImageUploadResponse = await response.json();
 
     if (!response.ok || !result.success || !result.data?.url) {
         throw new Error(result.message || "Failed to upload image.");

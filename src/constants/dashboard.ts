@@ -84,7 +84,7 @@ export const ACCOUNT_NAVIGATION: DashboardNavItem[] = [
         label: "My Profile",
         href: "/dashboard/profile",
         icon: UserRound,
-        enabled: false,
+        enabled: true,
     },
     {
         label: "Back to Home",
