@@ -16,3 +16,16 @@ export interface Transaction {
     subscriptionExpiresAt: string;
     createdAt: string;
 }
+
+export interface TransactionsResponse {
+    success: boolean;
+    message: string;
+    data: Transaction[];
+}
+
+export interface TransactionStatistics {
+    totalRevenue: number;
+    totalTransactions: number;
+    payingVendors: number;
+    monthlyRevenue: number;
+}

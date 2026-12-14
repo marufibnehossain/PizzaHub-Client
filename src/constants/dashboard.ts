@@ -74,7 +74,7 @@ export const DASHBOARD_NAVIGATION: Record<UserRole, DashboardNavItem[]> = {
             label: "Transactions",
             href: "/dashboard/admin/transactions",
             icon: CreditCard,
-            enabled: false,
+            enabled: true,
         },
     ],
 };
