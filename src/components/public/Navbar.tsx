@@ -27,6 +27,7 @@ import PublicNavLinks from "./PublicNavLinks";
 import NavbarAccountMenu from "./NavbarAccountMenu";
 import { authClient } from "../../lib/auth-client";
 import type { NavbarUser } from "../../types/navigation";
+import ThemeToggle from "../shared/ThemeToggle";
 
 export default function Navbar() {
     const router = useRouter();
@@ -93,6 +94,7 @@ export default function Navbar() {
                 </div>
 
                 <div className="hidden items-center gap-3 md:flex">
+                    <ThemeToggle />
                     {isPending ? (
                         <Skeleton className="h-11 w-36 rounded-full" />
                     ) : user ? (
@@ -121,7 +123,8 @@ export default function Navbar() {
                     )}
                 </div>
 
-                <div className="md:hidden">
+                <div className="md:hidden flex items-center gap-2">
+                    <ThemeToggle />
                     <Sheet
                         open={mobileMenuOpen}
                         onOpenChange={setMobileMenuOpen}

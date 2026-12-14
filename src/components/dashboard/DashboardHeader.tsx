@@ -4,6 +4,7 @@ import { Menu } from "lucide-react";
 import type { DashboardUser } from "../../types/dashboard";
 import { Button } from "../ui/button";
 import Logo from "../shared/Logo";
+import ThemeToggle from "../shared/ThemeToggle";
 
 interface DashboardHeaderProps {
     user: DashboardUser;
@@ -39,7 +40,7 @@ export default function DashboardHeader({user, onMenuClick}: DashboardHeaderProp
             </div>
 
             <div className="flex items-center gap-3">
-
+                <ThemeToggle />
                 <div className="hidden text-right sm:block">
                     <p className="text-sm font-semibold">
                         {user.name}

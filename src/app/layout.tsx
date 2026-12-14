@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, DM_Sans, Caveat } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "../components/ui/sonner";
+import ThemeProvider from "../components/shared/ThemeProvider";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -28,17 +29,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${outfit.variable} ${dmSans.variable} ${caveat.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${outfit.variable} ${dmSans.variable} ${caveat.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
-        {children}
-        <Toaster
-          position="top-right"
-          richColors
-          closeButton
-        />
+        <ThemeProvider>
+          {children}
+          <Toaster position="top-right" richColors closeButton />
+        </ThemeProvider>
       </body>
     </html>
   );

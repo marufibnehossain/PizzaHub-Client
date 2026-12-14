@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Pizza, MapPin } from "lucide-react";
+import ThemeToggle from "../shared/ThemeToggle";
 
 interface AuthLayoutProps {
   children: ReactNode;
@@ -10,12 +11,7 @@ interface AuthLayoutProps {
   eyebrow: string;
 }
 
-export default function AuthLayout({
-  children,
-  title,
-  description,
-  eyebrow,
-}: AuthLayoutProps) {
+export default function AuthLayout({ children, title, description, eyebrow }: AuthLayoutProps) {
   return (
     <main className="min-h-dvh bg-background p-4 lg:p-6">
       <div className="mx-auto grid min-h-[calc(100dvh-3rem)] max-w-400 lg:gap-10">
@@ -96,13 +92,16 @@ export default function AuthLayout({
               </span>
             </Link>
 
-            <Link
-              href="/"
-              className="mr-auto inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-            >
-              <ArrowLeft className="size-4" />
-              Back to home
-            </Link>
+            <div className=" w-full flex justify-between items-center gap-4">
+              <Link
+                href="/"
+                className="mr-auto inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+              >
+                <ArrowLeft className="size-4" />
+                Back to home
+              </Link>
+              <ThemeToggle />
+            </div>
           </div>
 
           {/* Form container */}
