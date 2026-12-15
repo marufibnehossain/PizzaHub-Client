@@ -11,6 +11,14 @@ export async function proxy(request: NextRequest) {
         },
     });
 
+    const isAuthPage = request.nextUrl.pathname === "/sign-in" || request.nextUrl.pathname === "/sign-up";
+    if (isAuthPage) {
+        if (session && session.user.isBlocked !== true) {
+            return NextResponse.redirect(new URL("/dashboard", request.url));
+        }
+        return NextResponse.next();
+    }
+
     if (!session) {
         return NextResponse.redirect(
             new URL("/sign-in", request.url)
@@ -53,5 +61,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ["/dashboard/:path*"],
+    matcher: ["/dashboard/:path*", "/sign-in", "/sign-up"],
 };
