@@ -1,5 +1,15 @@
 import type { PublicMenuFilters, PublicMenuItem, PublicMenuItemResponse, PublicMenuItemsResponse } from "../../types/menu";
 
+export class PublicMenuRequestError extends Error {
+    status: number;
+
+    constructor(message: string, status: number) {
+        super(message);
+        this.name = "PublicMenuRequestError";
+        this.status = status;
+    }
+}
+
 export const getPublicMenuItems = async (filters: Partial<PublicMenuFilters> = {}): Promise<PublicMenuItem[]> => {
     const params = new URLSearchParams();
 
@@ -49,7 +59,7 @@ export const getPublicMenuItem = async (id: string): Promise<PublicMenuItem> => 
     const result: PublicMenuItemResponse = await response.json();
 
     if (!response.ok || !result.success || !result.data) {
-        throw new Error(result.message || "Failed to retrieve menu item.");
+        throw new PublicMenuRequestError(result.message || "Failed to retrieve menu item.", response.status);
     }
 
     return result.data;

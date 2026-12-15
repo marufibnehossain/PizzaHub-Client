@@ -1,75 +1,33 @@
-import type { Metadata } from "next";
-
-import Link from "next/link";
-
-import {
-    House,
-    ChevronRight,
-    ArrowLeft,
-} from "lucide-react";
-
-import PublicProductDetailsLoader from "../../../../components/public/menu/PublicProductDetailsLoader";
-
-export const metadata: Metadata = {
-    title: "Product Details | PizzaHub",
-    description:
-        "Explore product information from local vendors on PizzaHub.",
-};
+import { notFound } from "next/navigation";
+import PublicProductDetails from "../../../../components/public/menu/PublicProductDetails";
+import ProductImageGallery from "../../../../components/shared/ProductImageGallery";
+import { getPublicMenuItem, PublicMenuRequestError } from "../../../../lib/api/public-menu";
+import type { PublicMenuItem } from "../../../../types/menu";
 
 interface ProductDetailsPageProps {
-    params: Promise<{
-        id: string;
-    }>;
+    params: Promise<{ id: string }>;
 }
 
 export default async function ProductDetailsPage({ params }: ProductDetailsPageProps) {
     const { id } = await params;
-
+    if (!/^[a-fA-F0-9]{24}$/.test(id)) {
+        notFound();
+    }
+    let item: PublicMenuItem;
+    try {
+        item = await getPublicMenuItem(id);
+    } catch (error: unknown) {
+        if (error instanceof PublicMenuRequestError && error.status === 404) {
+            notFound();
+        }
+        throw error;
+    }
     return (
-        <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 md:px-6 md:py-12 lg:px-8">
-            <nav
-                aria-label="Breadcrumb"
-                className="flex flex-wrap items-center gap-2 text-sm"
-            >
-                <Link
-                    href="/"
-                    className="flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary"
-                >
-                    <House className="size-4" />
-                    Home
-                </Link>
-
-                <ChevronRight className="size-4 text-muted-foreground" />
-
-                <Link
-                    href="/menu"
-                    className="text-muted-foreground transition-colors hover:text-primary"
-                >
-                    Menu
-                </Link>
-
-                <ChevronRight className="size-4 text-muted-foreground" />
-
-                <span
-                    aria-current="page"
-                    className="font-medium"
-                >
-                    Product details
-                </span>
-            </nav>
-
-            <Link
-                href="/menu"
-                className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-            >
-                <ArrowLeft className="size-4" />
-                Back to menu
-            </Link>
-
-            <PublicProductDetailsLoader
-                key={id}
-                id={id}
-            />
-        </div>
+        <main className="mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-12 lg:px-8">
+            <div className="grid min-w-0 items-start gap-8 lg:grid-cols-2 lg:gap-12">
+                <ProductImageGallery key={item._id} images={item.images} itemName={item.itemName} />
+                <PublicProductDetails item={item} />
+            </div>
+        </main>
     );
 }

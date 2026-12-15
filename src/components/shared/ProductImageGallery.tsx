@@ -28,7 +28,7 @@ export default function ProductImageGallery({ images, itemName, showReviewNotice
             <MenuItemThumbnail
                 src={selectedImage}
                 alt={`${itemName} - selected product image`}
-                className="aspect-[4/3] w-full"
+                className="aspect-[1/1] w-full"
                 sizes="(max-width: 1023px) 100vw, 50vw"
             />
 

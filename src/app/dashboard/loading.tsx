@@ -1,32 +1,19 @@
+import { Skeleton } from "../../components/ui/skeleton";
+
 export default function DashboardLoading() {
     return (
-        <div
-            role="status"
-            aria-label="Loading dashboard"
-            className="space-y-6"
-        >
-            <div className="animate-pulse space-y-6 motion-reduce:animate-none">
-
-                <div className="space-y-3">
-                    <div className="h-5 w-44 rounded-lg bg-secondary" />
-
-                    <div className="h-9 w-64 max-w-full rounded-lg bg-secondary" />
-
-                    <div className="h-4 w-96 max-w-full rounded-lg bg-secondary" />
-                </div>
-
-                <div className="h-64 rounded-3xl bg-secondary" />
-
-                <div className="grid gap-4 md:grid-cols-2">
-                    <div className="h-52 rounded-2xl bg-secondary" />
-
-                    <div className="h-52 rounded-2xl bg-secondary" />
-                </div>
+        <div role="status" aria-label="Loading dashboard" className="space-y-6">
+            <div className="space-y-3">
+                <Skeleton className="h-9 w-full max-w-sm" />
+                <Skeleton className="h-4 w-full max-w-md" />
             </div>
-
-            <span className="sr-only">
-                Loading your dashboard...
-            </span>
+            <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+                {Array.from({ length: 4 }, (_, index) => <Skeleton key={index} className="h-28 rounded-2xl" />)}
+            </div>
+            <div className="grid gap-5 xl:grid-cols-2">
+                <Skeleton className="h-80 rounded-2xl" />
+                <Skeleton className="h-80 rounded-2xl" />
+            </div>
         </div>
     );
 }
