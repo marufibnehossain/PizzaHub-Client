@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Pizza, MapPin } from "lucide-react";
+import { ArrowLeft, Pizza } from "lucide-react";
 import ThemeToggle from "../shared/ThemeToggle";
 
 interface AuthLayoutProps {

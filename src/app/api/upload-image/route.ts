@@ -2,9 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "../../../lib/auth";
 import { validateImage } from "../../../lib/validate-image";
 import type { ImgBBResponse, ImageUploadResponse } from "../../../types/image";
+import { connectMongoDB } from "../../../lib/mongodb";
 
 export async function POST(request: NextRequest) {
     try {
+        await connectMongoDB();
         const session = await auth.api.getSession({
             headers: request.headers,
             query: { 

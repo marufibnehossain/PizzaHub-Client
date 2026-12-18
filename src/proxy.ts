@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "./lib/auth";
+import { connectMongoDB } from "./lib/mongodb";
 
 export async function proxy(request: NextRequest) {
     const pathname = request.nextUrl.pathname;
 
+    await connectMongoDB();
     const session = await auth.api.getSession({
         headers: request.headers,
         query: {
