@@ -34,6 +34,7 @@ export const requireAuth = async (): Promise<DashboardUser> => {
         id: user.id,
         name: user.name,
         email: user.email,
+        image: session.user.image ?? null,
         role: user.role,
     };
 };

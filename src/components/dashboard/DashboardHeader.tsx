@@ -5,6 +5,7 @@ import type { DashboardUser } from "../../types/dashboard";
 import { Button } from "../ui/button";
 import Logo from "../shared/Logo";
 import ThemeToggle from "../shared/ThemeToggle";
+import { Avatar, AvatarImage, AvatarFallback } from "../ui/avatar";
 
 interface DashboardHeaderProps {
     user: DashboardUser;
@@ -51,9 +52,14 @@ export default function DashboardHeader({user, onMenuClick}: DashboardHeaderProp
                     </p>
                 </div>
 
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/15 font-heading text-lg font-semibold text-foreground">
-                    {user.name.charAt(0).toUpperCase() || "U"}
-                </div>
+                <Avatar className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/15 font-heading text-lg font-semibold text-foreground">
+    {user.image && <AvatarImage src={user.image} alt={user.name} />}
+    <AvatarFallback className="bg-transparent">{user.name.charAt(0).toUpperCase() || "U"}</AvatarFallback>
+</Avatar>
+                {/* <Avatar className="size-10">
+                    <AvatarImage src={user.image || undefined} alt={user.name} />
+                    <AvatarFallback className="bg-primary/10 font-heading text-lg font-semibold text-primary">{user.name.charAt(0).toUpperCase()}</AvatarFallback>
+                </Avatar> */}
             </div>
         </header>
     );

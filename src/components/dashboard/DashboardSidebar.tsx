@@ -9,6 +9,7 @@ import { DASHBOARD_NAVIGATION, ACCOUNT_NAVIGATION } from "../../constants/dashbo
 import type { DashboardUser, DashboardNavItem } from "../../types/dashboard";
 import { Button } from "../ui/button";
 import Logo from "../shared/Logo";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
 interface DashboardSidebarProps {
     user: DashboardUser;
@@ -162,9 +163,10 @@ export default function DashboardSidebar({ user, onNavigate }: DashboardSidebarP
 
                 <div className="flex items-center gap-3 rounded-xl bg-secondary p-3">
 
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/15 font-heading text-lg font-semibold text-foreground">
-                        {user.name.charAt(0).toUpperCase() || "U"}
-                    </div>
+                    <Avatar className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/15 font-heading text-lg font-semibold text-foreground">
+                        {user.image && <AvatarImage src={user.image} alt={user.name} />}
+                        <AvatarFallback className="bg-transparent">{user.name.charAt(0).toUpperCase() || "U"}</AvatarFallback>
+                    </Avatar>
 
                     <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold">

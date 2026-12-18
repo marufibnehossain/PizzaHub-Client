@@ -23,6 +23,7 @@ import {
 import type {
     NavbarUser,
 } from "../../types/navigation";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
 interface NavbarAccountMenuProps {
     user: NavbarUser;
@@ -32,14 +33,6 @@ interface NavbarAccountMenuProps {
 
 export default function NavbarAccountMenu({ user, isSigningOut, onSignOut }: NavbarAccountMenuProps) {
     const router = useRouter();
-
-    const initials = user.name
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((word) => word.charAt(0))
-        .join("")
-        .toUpperCase() || "U";
 
     return (
         <DropdownMenu>
@@ -54,9 +47,14 @@ export default function NavbarAccountMenu({ user, isSigningOut, onSignOut }: Nav
                     />
                 }
             >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-semibold">
+                {/* <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-semibold">
                     {initials}
-                </span>
+                </span> */}
+
+                <Avatar className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 font-heading text-lg font-semibold text-foreground">
+                    {user.image && <AvatarImage src={user.image} alt={user.name} />}
+                    <AvatarFallback className="bg-transparent">{user.name.charAt(0).toUpperCase() || "U"}</AvatarFallback>
+                </Avatar>
 
                 <span className="max-w-28 truncate text-sm font-medium">
                     {user.name}
