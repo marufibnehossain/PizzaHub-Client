@@ -47,9 +47,6 @@ export default function NavbarAccountMenu({ user, isSigningOut, onSignOut }: Nav
                     />
                 }
             >
-                {/* <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-semibold">
-                    {initials}
-                </span> */}
 
                 <Avatar className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 font-heading text-lg font-semibold text-foreground">
                     {user.image && <AvatarImage src={user.image} alt={user.name} />}
